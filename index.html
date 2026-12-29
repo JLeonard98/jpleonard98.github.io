@@ -1365,6 +1365,133 @@ requestAnimationFrame(animateFireworks);
 
 </script>
 
+    
+<script>
+// ROCKET MOUSE CURSOR 🚀
+
+const rocket = document.createElement("div");
+
+rocket.innerHTML = "🚀";
+
+rocket.style.position = "fixed";
+rocket.style.left = "0";
+rocket.style.top = "0";
+rocket.style.fontSize = "32px";
+rocket.style.pointerEvents = "none";
+rocket.style.zIndex = "99999";
+rocket.style.display = "none";
+rocket.style.transformOrigin = "center";
+rocket.style.transition = "transform 0.08s linear";
+
+document.body.appendChild(rocket);
+
+let mouseX = 0;
+let mouseY = 0;
+let rocketX = 0;
+let rocketY = 0;
+
+let sparks = [];
+
+document.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    rocket.style.display = "block";
+});
+
+// Create flame particles
+function createFlame() {
+
+    const flame = document.createElement("div");
+
+    const colors = ["#ff3300", "#ff9900", "#ffff00"];
+
+    flame.style.position = "fixed";
+    flame.style.left = rocketX + "px";
+    flame.style.top = (rocketY + 10) + "px";
+
+    flame.style.width = "7px";
+    flame.style.height = "7px";
+    flame.style.borderRadius = "50%";
+
+    flame.style.background =
+        colors[Math.floor(Math.random() * colors.length)];
+
+    flame.style.boxShadow = "0 0 10px orange";
+
+    flame.style.pointerEvents = "none";
+    flame.style.zIndex = "99998";
+
+    document.body.appendChild(flame);
+
+    sparks.push({
+        element: flame,
+        life: 20,
+        x: rocketX,
+        y: rocketY + 10,
+        vx: (Math.random() - 0.5) * 3,
+        vy: Math.random() * 3 + 1
+    });
+}
+
+// Animation
+function animateRocket() {
+
+    rocketX += (mouseX - rocketX) * 0.15;
+    rocketY += (mouseY - rocketY) * 0.15;
+
+    const dx = mouseX - rocketX;
+    const dy = mouseY - rocketY;
+
+    const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+
+    rocket.style.left = rocketX - 16 + "px";
+    rocket.style.top = rocketY - 16 + "px";
+
+    rocket.style.transform = `rotate(${angle}deg)`;
+
+    // Generate flame while moving
+    if (Math.abs(dx) + Math.abs(dy) > 3) {
+        createFlame();
+    }
+
+    // Animate sparks
+    sparks.forEach((spark, index) => {
+
+        spark.x -= spark.vx;
+        spark.y += spark.vy;
+
+        spark.life--;
+
+        spark.element.style.left = spark.x + "px";
+        spark.element.style.top = spark.y + "px";
+        spark.element.style.opacity = spark.life / 20;
+
+        spark.element.style.transform =
+            `scale(${spark.life / 20})`;
+
+        if (spark.life <= 0) {
+            spark.element.remove();
+            sparks.splice(index, 1);
+        }
+
+    });
+
+    requestAnimationFrame(animateRocket);
+}
+
+requestAnimationFrame(animateRocket);
+
+// Hide rocket when mouse leaves website window
+document.addEventListener("mouseleave", () => {
+    rocket.style.display = "none";
+});
+
+document.addEventListener("mouseenter", () => {
+    rocket.style.display = "block";
+});
+
+</script>
+
 <!--<script src="./script.js"></script> -->
 </body>
 </html>
