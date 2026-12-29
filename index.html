@@ -57,7 +57,7 @@
     <h2 id = "overview">Overview</h2>
 
     <!-- Profile Picture -->
-<div class="profile-picture-container">
+<div class="profile-picture-container" id="profileFireworks">
     <img
         src="Images/Profile Picture.jpeg"
         alt="Profile Picture"
@@ -1235,6 +1235,136 @@ for (let i = 0; i < 60; i++) {
     particleContainer.appendChild(particle);
 }
 </script>
+
+
+<script>
+// Profile Picture Fireworks Effect
+
+const profile = document.getElementById("profileFireworks");
+
+// Create fireworks canvas
+const canvas = document.createElement("canvas");
+const ctx = canvas.getContext("2d");
+
+canvas.style.position = "absolute";
+canvas.style.top = "-100px";
+canvas.style.left = "-100px";
+canvas.style.width = "calc(100% + 200px)";
+canvas.style.height = "calc(100% + 200px)";
+canvas.style.pointerEvents = "none";
+canvas.style.zIndex = "10";
+
+profile.style.position = "relative";
+profile.appendChild(canvas);
+
+let fireworks = [];
+let hovering = false;
+let lastLaunch = 0;
+
+// Set canvas dimensions
+function resizeCanvas() {
+    canvas.width = profile.offsetWidth + 200;
+    canvas.height = profile.offsetHeight + 200;
+}
+
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+// Launch a firework
+function createFirework() {
+
+    const colors = [
+        "#ff0000",
+        "#ffff00",
+        "#00ffff",
+        "#ff00ff",
+        "#00ff00",
+        "#ff8800",
+        "#ffffff"
+    ];
+
+    const x = 100 + Math.random() * profile.offsetWidth;
+    const y = 100 + Math.random() * profile.offsetHeight;
+
+    const color = colors[Math.floor(Math.random() * colors.length)];
+
+    for (let i = 0; i < 60; i++) {
+
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5 + 2;
+
+        fireworks.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 100,
+            color: color,
+            size: Math.random() * 3 + 1
+        });
+    }
+}
+
+// Mouse hover events
+profile.addEventListener("mouseenter", () => {
+    hovering = true;
+    createFirework();
+});
+
+profile.addEventListener("mouseleave", () => {
+    hovering = false;
+});
+
+// Animation loop
+function animateFireworks(timestamp) {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Launch fireworks repeatedly while hovering
+    if (hovering && timestamp - lastLaunch > 500) {
+        createFirework();
+        lastLaunch = timestamp;
+    }
+
+    fireworks.forEach((particle, index) => {
+
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+
+        particle.vy += 0.035;
+
+        particle.life--;
+
+        ctx.globalAlpha = particle.life / 100;
+        ctx.fillStyle = particle.color;
+
+        ctx.beginPath();
+
+        ctx.arc(
+            particle.x,
+            particle.y,
+            particle.size,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fill();
+
+        if (particle.life <= 0) {
+            fireworks.splice(index, 1);
+        }
+
+    });
+
+    ctx.globalAlpha = 1;
+
+    requestAnimationFrame(animateFireworks);
+}
+
+requestAnimationFrame(animateFireworks);
+
+</script>
+
 <!--<script src="./script.js"></script> -->
 </body>
 </html>
