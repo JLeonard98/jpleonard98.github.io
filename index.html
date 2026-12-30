@@ -1553,17 +1553,18 @@ type();
 </script>
 
 <script>
+
 /* =========================================
    ROCKET COUNTDOWN + 15 SECOND SCROLL
 ========================================= */
 
-const rocket = document.querySelector(".return-rocket");
+const launchRocket = document.querySelector(".return-rocket");
 const countdown = document.getElementById("rocket-countdown");
 const countdownNumber = document.getElementById("countdown-number");
 
 let rocketRunning = false;
 
-rocket.addEventListener("click", function(event) {
+launchRocket.addEventListener("click", function(event) {
 
     event.preventDefault();
 
@@ -1615,7 +1616,7 @@ function startRocketFlight() {
     const startPosition = window.scrollY;
     const startTime = performance.now();
 
-    rocket.classList.add("flying");
+    launchRocket.classList.add("flying");
 
     const prefersReducedMotion =
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1632,13 +1633,6 @@ function startRocketFlight() {
 
         const progress = Math.min(elapsed / duration, 1);
 
-        /*
-           Ease-in-out:
-           Slow start
-           Fast middle
-           Slow finish
-        */
-
         const easing =
             progress < 0.5
                 ? 4 * progress * progress * progress
@@ -1652,9 +1646,7 @@ function startRocketFlight() {
         // Exhaust trail
 
         if (Math.random() > 0.65) {
-
             createRocketExhaust();
-
         }
 
         if (progress < 1) {
@@ -1678,7 +1670,7 @@ function startRocketFlight() {
 
 function createRocketExhaust() {
 
-    const rect = rocket.getBoundingClientRect();
+    const rect = launchRocket.getBoundingClientRect();
 
     const particle = document.createElement("div");
 
@@ -1715,13 +1707,13 @@ function createRocketExhaust() {
 
 function finishRocketFlight() {
 
-    rocket.classList.remove("flying");
+    launchRocket.classList.remove("flying");
 
-    rocket.classList.add("landed");
+    launchRocket.classList.add("landed");
 
     setTimeout(() => {
 
-        rocket.classList.remove("landed");
+        launchRocket.classList.remove("landed");
 
         rocketRunning = false;
 
