@@ -1552,6 +1552,70 @@ function type() {
 
 type();
 </script>
+
+<script>
+/* =========================================
+ROCKET COUNTDOWN AND LAUNCH
+========================================= */
+
+const rocket = document.querySelector(".return-rocket");
+const countdown = document.getElementById("rocket-countdown");
+const countdownNumber = document.getElementById("countdown-number");
+
+rocket.addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    if (rocket.classList.contains("launching") ||
+        countdown.classList.contains("active")) {
+        return;
+    }
+
+    countdown.classList.add("active");
+
+    const sequence = ["3", "2", "1", "LAUNCH! 🚀"];
+
+    sequence.forEach((number, index) => {
+
+        setTimeout(() => {
+
+            countdownNumber.textContent = number;
+
+            countdownNumber.classList.remove("launch-text");
+
+            if (number.startsWith("LAUNCH")) {
+                countdownNumber.classList.add("launch-text");
+            }
+
+            // Restart countdown animation
+            countdownNumber.style.animation = "none";
+            void countdownNumber.offsetWidth;
+            countdownNumber.style.animation = "countdownPop 0.8s ease";
+
+        }, index * 1000);
+
+    });
+
+    // Launch rocket after countdown
+    setTimeout(() => {
+
+        countdown.classList.remove("active");
+
+        rocket.classList.add("launching");
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+        setTimeout(() => {
+            rocket.classList.remove("launching");
+        }, 1600);
+
+    }, 4000);
+
+});
+</script>
 <!--<script src="./script.js"></script> -->
 </body>
 </html>
