@@ -834,23 +834,33 @@ img {
 }
 
 
+
 /* =========================================
    PROFESSIONAL PROFILE PICTURE
 ========================================= */
 
 .profile-picture-container {
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
 
     width: 100%;
+    max-width: 100%;
     margin: 25px auto 15px;
     padding: 10px;
+
+    box-sizing: border-box;
+    overflow: hidden;
+    isolation: isolate;
 }
 
 .profile-picture {
+    display: block;
+
     width: 175px;
     height: 215px;
+    max-width: 100%;
 
     object-fit: cover;
     object-position: center;
@@ -867,28 +877,35 @@ img {
         box-shadow 0.3s ease;
 }
 
-/* Hover Animation */
+/* Desktop Hover Animation */
 
-.profile-picture:hover {
-    transform: scale(1.05);
+@media (hover: hover) and (pointer: fine) {
 
-    box-shadow:
-        0 0 18px rgba(54, 203, 181, 0.5),
-        0 0 35px rgba(54, 203, 181, 0.3);
+    .profile-picture:hover {
+        transform: scale(1.05);
+
+        box-shadow:
+            0 0 18px rgba(54, 203, 181, 0.5),
+            0 0 35px rgba(54, 203, 181, 0.3);
+    }
+
 }
 
 /* Mobile Responsiveness */
 
 @media screen and (max-width: 550px) {
 
+    .profile-picture-container {
+        width: 100%;
+        margin: 15px auto 10px;
+        padding: 10px;
+    }
+
     .profile-picture {
         width: 145px;
         height: 180px;
     }
 
-    .profile-picture-container {
-        margin: 15px auto 10px;
-    }
 }
 
 /* Reduced Motion Accessibility */
@@ -899,10 +916,8 @@ img {
         transition: none;
     }
 
-    .profile-picture:hover {
-        transform: none;
-    }
 }
+
 
 /* Typing | animation */
 #typing {
