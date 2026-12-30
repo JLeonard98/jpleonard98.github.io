@@ -1496,7 +1496,7 @@ const words = [
   "Welcome to my webiste!",
   "Built with HTML/CSS/JavaScript and hosted on Github Pages.",
   "Woah who is that behind you?",
-  "Haha, got 'em!!",
+  "Haha, got 'em!",
   "Apologies please hire me...",
   "Thanks for vising my website!"
 ];
@@ -1515,7 +1515,7 @@ function type() {
     setTimeout(() => {
       el.textContent = "";
       char = 0;
-      word = (word + 1) % words.length;
+      word = (word + 2) % words.length;
       type();
     }, 1500);
   }
