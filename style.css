@@ -937,6 +937,351 @@ img {
     opacity: 0;
   }
 }
+/* =========================================
+   ROCKET SCROLL ANIMATION
+========================================= */
+
+.return-top-container {
+    display: flex;
+    justify-content: center;
+    padding: 25px 0;
+}
+
+.return-rocket {
+    display: inline-block;
+    font-size: 42px;
+    cursor: pointer;
+    text-decoration: none !important;
+    filter: drop-shadow(0 0 10px #36cbb5);
+    transition: transform 0.3s ease;
+    position: relative;
+    z-index: 10000;
+}
+
+.return-rocket:hover {
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 18px #00eaff);
+}
+
+/* Rocket flying */
+
+.return-rocket.flying {
+    position: fixed;
+    left: 50%;
+    top: 75%;
+    transform: translate(-50%, -50%);
+    font-size: 55px;
+    z-index: 10000;
+    pointer-events: none;
+    animation: rocketFly 15s ease-in-out forwards;
+}
+
+/* Rocket movement */
+
+@keyframes rocketFly {
+    0% {
+        top: 85%;
+        transform: translate(-50%, -50%) rotate(-5deg);
+    }
+
+    20% {
+        top: 70%;
+        transform: translate(-50%, -50%) rotate(-5deg);
+    }
+
+    50% {
+        top: 40%;
+        transform: translate(-50%, -50%) rotate(-5deg);
+    }
+
+    80% {
+        top: 15%;
+        transform: translate(-50%, -50%) rotate(-5deg);
+    }
+
+    100% {
+        top: 8%;
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+}
+
+/* Countdown overlay */
+
+.rocket-countdown {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10001;
+    pointer-events: none;
+    background: rgba(11, 18, 32, 0.25);
+}
+
+.rocket-countdown.active {
+    display: flex;
+}
+
+#countdown-number {
+    font-size: clamp(75px, 15vw, 130px);
+    font-weight: 900;
+    color: #36cbb5;
+    text-shadow:
+        0 0 15px #36cbb5,
+        0 0 35px #00eaff,
+        0 0 65px #4285f4;
+
+    animation: countdownPop 0.9s ease;
+}
+
+#countdown-number.launch-text {
+    color: #ff8800;
+    font-size: clamp(45px, 10vw, 90px);
+    text-shadow:
+        0 0 15px #ff8800,
+        0 0 35px #ff0000,
+        0 0 65px #ffff00;
+}
+
+@keyframes countdownPop {
+    0% {
+        transform: scale(1.8);
+        opacity: 0;
+    }
+
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+}
+
+/* Rocket exhaust */
+
+.rocket-exhaust {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    font-size: 20px;
+    animation: exhaustTrail 1s ease-out forwards;
+}
+
+@keyframes exhaustTrail {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(65px) scale(0.2);
+    }
+}
+
+/* Landing glow */
+
+.return-rocket.landed {
+    animation: rocketLanding 0.8s ease-out;
+}
+
+@keyframes rocketLanding {
+    0% {
+        filter: drop-shadow(0 0 5px #36cbb5);
+    }
+
+    50% {
+        filter: drop-shadow(0 0 35px #00eaff);
+    }
+
+    100% {
+        filter: drop-shadow(0 0 10px #36cbb5);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .return-rocket,
+    .return-rocket.flying,
+    .return-rocket.landed {
+        animation: none;
+    }
+}
+
+/* =========================================
+   ROCKET SCROLL ANIMATION
+========================================= */
+
+.return-top-container {
+    display: flex;
+    justify-content: center;
+    padding: 25px 0;
+}
+
+.return-rocket {
+    display: inline-block;
+    font-size: 42px;
+    cursor: pointer;
+    text-decoration: none !important;
+    filter: drop-shadow(0 0 10px #36cbb5);
+    transition: transform 0.3s ease;
+    position: relative;
+    z-index: 10000;
+}
+
+.return-rocket:hover {
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 18px #00eaff);
+}
+
+/* Rocket flying */
+
+.return-rocket.flying {
+    position: fixed;
+    left: 50%;
+    top: 75%;
+    transform: translate(-50%, -50%);
+    font-size: 55px;
+    z-index: 10000;
+    pointer-events: none;
+    animation: rocketFly 15s ease-in-out forwards;
+}
+
+/* Rocket movement */
+
+@keyframes rocketFly {
+    0% {
+        top: 85%;
+        transform: translate(-50%, -50%) rotate(-5deg);
+    }
+
+    20% {
+        top: 70%;
+        transform: translate(-50%, -50%) rotate(-5deg);
+    }
+
+    50% {
+        top: 40%;
+        transform: translate(-50%, -50%) rotate(-5deg);
+    }
+
+    80% {
+        top: 15%;
+        transform: translate(-50%, -50%) rotate(-5deg);
+    }
+
+    100% {
+        top: 8%;
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+}
+
+/* Countdown overlay */
+
+.rocket-countdown {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10001;
+    pointer-events: none;
+    background: rgba(11, 18, 32, 0.25);
+}
+
+.rocket-countdown.active {
+    display: flex;
+}
+
+#countdown-number {
+    font-size: clamp(75px, 15vw, 130px);
+    font-weight: 900;
+    color: #36cbb5;
+    text-shadow:
+        0 0 15px #36cbb5,
+        0 0 35px #00eaff,
+        0 0 65px #4285f4;
+
+    animation: countdownPop 0.9s ease;
+}
+
+#countdown-number.launch-text {
+    color: #ff8800;
+    font-size: clamp(45px, 10vw, 90px);
+    text-shadow:
+        0 0 15px #ff8800,
+        0 0 35px #ff0000,
+        0 0 65px #ffff00;
+}
+
+@keyframes countdownPop {
+    0% {
+        transform: scale(1.8);
+        opacity: 0;
+    }
+
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+}
+
+/* Rocket exhaust */
+
+.rocket-exhaust {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    font-size: 20px;
+    animation: exhaustTrail 1s ease-out forwards;
+}
+
+@keyframes exhaustTrail {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(65px) scale(0.2);
+    }
+}
+
+/* Landing glow */
+
+.return-rocket.landed {
+    animation: rocketLanding 0.8s ease-out;
+}
+
+@keyframes rocketLanding {
+    0% {
+        filter: drop-shadow(0 0 5px #36cbb5);
+    }
+
+    50% {
+        filter: drop-shadow(0 0 35px #00eaff);
+    }
+
+    100% {
+        filter: drop-shadow(0 0 10px #36cbb5);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .return-rocket,
+    .return-rocket.flying,
+    .return-rocket.landed {
+        animation: none;
+    }
+}
 
 /* =========================================
    ROCKET COUNTDOWN
