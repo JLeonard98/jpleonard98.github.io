@@ -1554,21 +1554,22 @@ type();
 
 <script>
 /* =========================================
-ROCKET COUNTDOWN AND LAUNCH
+   ROCKET COUNTDOWN + 15 SECOND SCROLL
 ========================================= */
 
 const rocket = document.querySelector(".return-rocket");
 const countdown = document.getElementById("rocket-countdown");
 const countdownNumber = document.getElementById("countdown-number");
 
+let rocketRunning = false;
+
 rocket.addEventListener("click", function(event) {
 
     event.preventDefault();
 
-    if (rocket.classList.contains("launching") ||
-        countdown.classList.contains("active")) {
-        return;
-    }
+    if (rocketRunning) return;
+
+    rocketRunning = true;
 
     countdown.classList.add("active");
 
@@ -1580,40 +1581,153 @@ rocket.addEventListener("click", function(event) {
 
             countdownNumber.textContent = number;
 
-            countdownNumber.classList.remove("launch-text");
+            countdownNumber.classList.toggle(
+                "launch-text",
+                number.startsWith("LAUNCH")
+            );
 
-            if (number.startsWith("LAUNCH")) {
-                countdownNumber.classList.add("launch-text");
-            }
-
-            // Restart countdown animation
             countdownNumber.style.animation = "none";
             void countdownNumber.offsetWidth;
-            countdownNumber.style.animation = "countdownPop 0.8s ease";
+            countdownNumber.style.animation =
+                "countdownPop 0.9s ease";
 
         }, index * 1000);
 
     });
 
-    // Launch rocket after countdown
+    // Begin rocket launch after countdown
+
     setTimeout(() => {
 
         countdown.classList.remove("active");
 
-        rocket.classList.add("launching");
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-
-        setTimeout(() => {
-            rocket.classList.remove("launching");
-        }, 1600);
+        startRocketFlight();
 
     }, 4000);
 
 });
+
+
+function startRocketFlight() {
+
+    const duration = 15000;
+
+    const startPosition = window.scrollY;
+    const startTime = performance.now();
+
+    rocket.classList.add("flying");
+
+    const prefersReducedMotion =
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion) {
+        window.scrollTo(0, 0);
+        finishRocketFlight();
+        return;
+    }
+
+    function animateScroll(currentTime) {
+
+        const elapsed = currentTime - startTime;
+
+        const progress = Math.min(elapsed / duration, 1);
+
+        /*
+           Ease-in-out:
+           Slow start
+           Fast middle
+           Slow finish
+        */
+
+        const easing =
+            progress < 0.5
+                ? 4 * progress * progress * progress
+                : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+        const currentPosition =
+            startPosition * (1 - easing);
+
+        window.scrollTo(0, currentPosition);
+
+        // Exhaust trail
+
+        if (Math.random() > 0.65) {
+
+            createRocketExhaust();
+
+        }
+
+        if (progress < 1) {
+
+            requestAnimationFrame(animateScroll);
+
+        } else {
+
+            window.scrollTo(0, 0);
+
+            finishRocketFlight();
+
+        }
+
+    }
+
+    requestAnimationFrame(animateScroll);
+
+}
+
+
+function createRocketExhaust() {
+
+    const rect = rocket.getBoundingClientRect();
+
+    const particle = document.createElement("div");
+
+    particle.className = "rocket-exhaust";
+
+    const exhaustColors = [
+        "🔥",
+        "✨",
+        "💫",
+        "🩵",
+        "⭐",
+        "🌟"
+    ];
+
+    particle.textContent =
+        exhaustColors[
+            Math.floor(Math.random() * exhaustColors.length)
+        ];
+
+    particle.style.left =
+        (rect.left + rect.width / 2) + "px";
+
+    particle.style.top =
+        (rect.top + rect.height / 2) + "px";
+
+    document.body.appendChild(particle);
+
+    setTimeout(() => {
+        particle.remove();
+    }, 1000);
+
+}
+
+
+function finishRocketFlight() {
+
+    rocket.classList.remove("flying");
+
+    rocket.classList.add("landed");
+
+    setTimeout(() => {
+
+        rocket.classList.remove("landed");
+
+        rocketRunning = false;
+
+    }, 1000);
+
+}
 </script>
 <!--<script src="./script.js"></script> -->
 </body>
