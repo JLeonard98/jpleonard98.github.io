@@ -610,33 +610,6 @@ img {
     }
 }
 
-/* =========================================
-   RETURN TO TOP BUTTON
-========================================= */
-
-.return-top-container {
-    display: flex;
-    justify-content: center;
-    padding: 25px 0;
-}
-
-.return-top {
-    display: inline-block;
-    background-color: var(--accent-blue);
-    color: #ffffff !important;
-    padding: 9px 18px;
-    font-size: 13px;
-    font-weight: 600;
-    border-radius: 6px;
-    text-decoration: none !important;
-    transition: background-color 0.2s ease;
-}
-
-.return-top:hover {
-    background-color: #2457A7;
-    color: #ffffff !important;
-}
-
 #particles {
     position: fixed;
     top: 0;
@@ -947,6 +920,10 @@ img {
     display: flex;
     justify-content: center;
     padding: 25px 0;
+}
+
+.return-top-text {
+    margin: 0;
 }
 
 .return-rocket {
